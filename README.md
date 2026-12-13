@@ -1,17 +1,73 @@
-# flutter_application_1
+# TemuIn – Lost and Found Mobile Application
 
-A new Flutter project.
+TemuIn is a mobile application designed to help users report, search, and claim lost or found items. The application provides a centralized platform to connect people who have lost their belongings with those who have found them.
+
+## Features
+
+- User registration and authentication
+- Lost and found item reporting
+- Item search and category filtering
+- Item details and claim submission
+- Chat between users
+- Notifications
+- User profile management
+
+## Technology Stack
+
+**Frontend**
+- Flutter
+- Dart
+
+**Backend**
+- Node.js
+- Express.js
+
+**Database and Services**
+- PostgreSQL
+- Firebase
+
+## Project Structure
+
+| Directory | Description |
+|---|---|
+| `lib/` | Flutter application source code |
+| `assets/` | Application images and assets |
+| `backend/` | Backend API and server |
+| `docs/` | Project documentation |
+| `test/` | Application tests |
+| `android/` | Android platform configuration |
+| `ios/` | iOS platform configuration |
+| `web/` | Web platform configuration |
+| `windows/` | Windows platform configuration |
+| `linux/` | Linux platform configuration |
+| `macos/` | macOS platform configuration |
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Frontend
 
-A few resources to get you started if this is your first Flutter project:
+Make sure Flutter SDK is installed, then run:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+npm install
+```
+
+Configure the environment variables using `.env.example`, then start the backend using the available npm script.
+
+## Documentation
+
+Refer to the `docs/` directory for frontend documentation and `backend/docs/` for API documentation.
+
+## Project
+
+**TemuIn – Lost and Found Mobile Application**
