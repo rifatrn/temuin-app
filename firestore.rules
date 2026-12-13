@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Hanya akun dengan email mahasiswa UNESA (@mhs.unesa.ac.id).
+    // Pengecekan domain ini dilakukan juga di server, bukan hanya di aplikasi.
+    function isUnesa() {
+      return request.auth != null
+          && request.auth.token.email != null
+          && request.auth.token.email.lower().matches('[^@]+@mhs[.]unesa[.]ac[.]id');
+    }
+
+    // ---------- users ----------
+    // Profil bisa dibaca sesama mahasiswa (nama tampilan dipakai di chat nanti).
+    // Jangan simpan NIM / data sensitif di dokumen ini.
+    match /users/{uid} {
+      allow read: if isUnesa();
+
+      allow create: if isUnesa()
+                    && request.auth.uid == uid
+                    && request.resource.data.uid == uid;
+
+      // Hanya pemilik yang boleh mengubah; uid dan email tidak boleh diganti.
+      allow update: if isUnesa()
+                    && request.auth.uid == uid
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.email == resource.data.email;
+
+      allow delete: if false;
+    }
+
+    // Koleksi lain (reports, claims, chats, ...) ditambahkan saat back-end dibuat.
+    // Default: tolak semua.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
